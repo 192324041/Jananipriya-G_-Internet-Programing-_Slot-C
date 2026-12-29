@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS cascade, inheritance and transitions</title>
+<style>
+  body { font-family: Verdana, sans-serif; line-height: 1.6; max-width: 640px; margin: auto; padding: 20px; background: #f3f7f6; color: #17324d; }
+  h1, h2 { font-family: Georgia, serif; }
+  section { border-top: 3px solid #17324d; margin-top: 32px; }
+  code { background: #dde8e6; padding: 0 4px; }
+
+  /* 1. Inheritance: children receive color and font-style, not border */
+  .parent { color: #00695c; font-style: italic; border: 2px dashed #00695c; padding: 12px; }
+
+  /* 2. Specificity: id beats class, class beats element */
+  p { color: black; }
+  .note { color: blue; }
+  #special { color: crimson; }
+
+  /* 3. Source order: equal specificity, the later rule wins */
+  .order { color: orange; }
+  .order { color: purple; }
+
+  /* 4. !important overrides higher specificity */
+  .force { color: green !important; }
+  #weak { color: red; }
+
+  /* 5. inherit and initial keywords */
+  .box { color: #a0410d; }
+  .box a.inherited { color: inherit; }
+  .box span.reset { color: initial; }
+
+  /* Transition 1: button colour and size */
+  button { font: inherit; padding: 10px 20px; border: 0; border-radius: 6px; background: #17324d; color: white; cursor: pointer;
+           transition: background-color .4s ease, transform .4s ease; }
+  button:hover, button:focus-visible { background: #00695c; transform: scale(1.1); }
+
+  /* Transition 2: card width and corner shape */
+  .card { width: 50%; padding: 16px; margin-top: 20px; background: #ffd166; color: #17324d; border-radius: 4px;
+          transition: width .8s ease-in-out, border-radius .8s ease-in-out; }
+  .card:hover, .card:focus { width: 90%; border-radius: 30px; }
+</style>
+</head>
+<body>
+  <h1>CSS cascade, inheritance and transitions</h1>
+
+  <section>
+    <h2>1. Inheritance</h2>
+    <div class="parent">
+      The parent sets colour and italics.
+      <p style="color: inherit">This child inherits both, but not the dashed border.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Specificity</h2>
+    <p>Element selector: black.</p>
+    <p class="note">Class selector: blue.</p>
+    <p class="note" id="special">ID selector: crimson beats the class.</p>
+  </section>
+
+  <section>
+    <h2>3. Source order</h2>
+    <p class="order">Purple, because it was declared after orange.</p>
+  </section>
+
+  <section>
+    <h2>4. Importance</h2>
+    <p class="force" id="weak">Green, because <code>!important</code> beats the ID's red.</p>
+  </section>
+
+  <section>
+    <h2>5. <code>inherit</code> and <code>initial</code></h2>
+    <div class="box">
+      Brown parent text, <a class="inherited" href="#">a link that inherits it</a>,
+      <span class="reset">and a span reset to the default colour.</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Transitions</h2>
+    <button>Hover or tap me</button>
+    <div class="card" tabindex="0">Hover or tap: I widen and round my corners.</div>
+  </section>
+</body>
+</html>
