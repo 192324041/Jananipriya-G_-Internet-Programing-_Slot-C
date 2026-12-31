@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS3 Transforms and Animations</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #0f1830; color: white; text-align: center; }
+  .marquee { overflow: hidden; white-space: nowrap; background: #ffb300; color: #14233b; padding: 10px 0; }
+  .marquee span { display: inline-block; padding-left: 100%; animation: scroll 12s linear infinite; }
+  .marquee:hover span { animation-play-state: paused; }
+  @keyframes scroll { to { transform: translateX(-100%); } }
+
+  .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; padding: 40px 16px; }
+  .box { width: 110px; height: 110px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #0288d1; transition: transform 0.5s ease, background-color 0.5s; }
+  .box:hover, .box:focus { background: #d81b60; }
+  .translate:hover, .translate:focus { transform: translate(15px, -15px); }
+  .rotate:hover, .rotate:focus { transform: rotate(45deg); }
+  .scale:hover, .scale:focus { transform: scale(1.3); }
+  .skew:hover, .skew:focus { transform: skew(20deg, 5deg); }
+  .matrix:hover, .matrix:focus { transform: matrix(1, 0.3, 0.3, 1, 0, 0); }
+  .flip:hover, .flip:focus { transform: perspective(400px) rotateY(180deg); }
+
+  .ball { width: 60px; height: 60px; border-radius: 50%; background: #7cb342; margin: 40px auto; animation: bounce 1.5s ease-in-out infinite alternate; }
+  @keyframes bounce {
+    0% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(40px) scale(1.2); background: #ffb300; }
+    100% { transform: translateY(80px) scale(1); }
+  }
+  .ball-area { height: 180px; }
+  @media (prefers-reduced-motion: reduce) { .marquee span, .ball { animation: none; padding-left: 0; } }
+</style>
+</head>
+<body>
+<div class="marquee"><span>Welcome to CSS3 transforms, transitions and keyframe animations</span></div>
+<h1>Hover or tap a box</h1>
+<div class="grid">
+  <div class="box translate" tabindex="0">Translate</div>
+  <div class="box rotate" tabindex="0">Rotate</div>
+  <div class="box scale" tabindex="0">Scale</div>
+  <div class="box skew" tabindex="0">Skew</div>
+  <div class="box matrix" tabindex="0">Matrix</div>
+  <div class="box flip" tabindex="0">3D flip</div>
+</div>
+<h2>Keyframe animation</h2>
+<div class="ball-area"><div class="ball"></div></div>
+</body>
+</html>
