@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS3 Business Template</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --brand: #00796b; --soft: hsl(174, 40%, 94%); }
+  body { font-family: sans-serif; background: var(--soft); color: #17302d; }
+  header { display: flex; justify-content: space-between; flex-wrap: wrap; padding: 16px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .hero { padding: 72px 16px; text-align: center; color: white;
+    background: radial-gradient(circle at top right, rgba(255,255,255,0.3), transparent 50%),
+                linear-gradient(135deg, #00796b, #1a237e); }
+  .hero h1 { font-size: 2.2rem; text-shadow: 2px 3px 6px rgba(0,0,0,0.5); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 20px; }
+  .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); transition: transform 0.3s; }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
+  .offer { margin: 20px; padding: 16px; text-align: center; background: white;
+    border: 10px solid transparent;
+    border-image: repeating-linear-gradient(45deg, #00796b 0 10px, #ffb300 10px 20px) 10; }
+  .gradient-text { font-size: 1.6rem; background: linear-gradient(90deg, #00796b, #d81b60);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .clip { max-width: 220px; margin: 8px auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<header><strong>GreenLeaf Studio</strong><span>Home | Services | Contact</span></header>
+<section class="hero"><h1>Grow your business online</h1><p>A simple, modern template</p></section>
+<div class="cards">
+  <div class="card"><h2>Design</h2><p>Clean layouts for every screen.</p></div>
+  <div class="card"><h2>Hosting</h2><p>Fast and reliable pages.</p></div>
+  <div class="card"><h2>Support</h2><p>Help whenever you need it.</p></div>
+</div>
+<div class="offer"><p class="gradient-text">New year offer</p><p class="clip">This long sentence is cut off with three dots.</p></div>
+</body>
+</html>
