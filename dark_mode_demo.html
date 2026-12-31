@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Mode Demo</title>
+<style>
+  :root { color-scheme: light; --bg: #ffffff; --text: #14233b; --card: #eef3fa; }
+  :root[data-theme="dark"] { color-scheme: dark; --bg: #121212; --text: #e6e6e6; --card: #1f1f1f; }
+  body { font-family: sans-serif; background: var(--bg); color: var(--text); max-width: 600px; margin: auto; padding: 16px; }
+  .card { background: var(--card); padding: 16px; border-radius: 8px; }
+  button { padding: 10px 16px; font-size: 16px; }
+</style>
+</head>
+<body>
+<h1>Dark Mode Demo</h1>
+<div class="card"><p>The colours on this page come from CSS variables.</p></div>
+<p><button id="toggle" aria-pressed="false">Dark mode</button></p>
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById("toggle");
+  function apply(theme) {
+    root.dataset.theme = theme;
+    btn.setAttribute("aria-pressed", theme === "dark");
+    btn.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  apply(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  btn.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+  });
+</script>
+</body>
+</html>
